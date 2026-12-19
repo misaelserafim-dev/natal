@@ -1,5 +1,5 @@
 # 🎄 Lista de Desejos de Natal
 
-Página única (HTML + CSS + JS, sem dependências) com meus presentes de Natal, do mais alegre ao mais triste, e um bloco de cor ao lado de cada um, do verde (alegria máxima) ao preto (tristeza total).
+Página única (HTML + CSS + JS, sem dependências) com meus presentes de Natal. Cada presente é um card com foto, nome e valor, que abre o link da loja. Ao lado, uma faixa de cor vai do verde (alegria máxima) ao preto (tristeza total).
 
-Para trocar os presentes, edite o array `presentes` no topo do `<script>` em `index.html` (alegria de 0 a 100). A página ordena sozinha.
+Para editar, mude o array `presentes` no topo do `<script>` em `index.html` e coloque as fotos em `img/`. O campo `alegria` (0 a 100) só define a ordem.

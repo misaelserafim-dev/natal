@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lista de Desejos de Natal</title>
-<meta name="claude:search" content="Lista de desejos de Natal em layout limpo. Cada presente é um cartão com um bloco de cor ao lado, e os blocos formam uma faixa contínua que vai da alegria máxima, em verde, passando por amarelo, laranja e vermelho, até a tristeza total, em preto. Parecida com uma wishlist ou carta ao Papai Noel.">
+<meta name="claude:search" content="Lista de desejos de Natal em layout limpo. Cada presente é um cartão com a foto, o nome e o valor por cima, e um bloco de cor ao lado, e os blocos formam uma faixa contínua que vai da alegria máxima, em verde, passando por amarelo, laranja e vermelho, até a tristeza total, em preto. Parecida com uma wishlist ou carta ao Papai Noel.">
 <style>
   :root {
     --fundo: #f6f1e7;
@@ -42,13 +42,28 @@
     grid-template-columns: minmax(0, 1fr) 190px;
   }
   .card {
-    background: #fff;
-    padding: 18px 20px;
+    position: relative; display: block; height: 240px;
+    background: #fff; overflow: hidden;
+    color: #fff; text-decoration: none;
     border-bottom: 1px solid var(--linha);
   }
   .linha:last-child .card { border-bottom: 0; }
-  .card h2 { font-size: 18px; font-weight: 650; }
-  .card p { color: var(--suave); font-size: 15px; margin-top: 2px; }
+  .card img {
+    width: 100%; height: 100%; object-fit: contain; padding: 12px 12px 56px;
+    transition: transform .3s ease;
+  }
+  a.card:hover img { transform: scale(1.04); }
+  a.card:focus-visible { outline: 3px solid var(--vermelho); outline-offset: -3px; }
+  .card .info {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+    padding: 28px 16px 12px;
+    background: linear-gradient(180deg, rgba(20,16,12,0), rgba(20,16,12,.82));
+  }
+  .card.sem-foto { background: #ece5d8; }
+  .card.sem-foto .info { top: 0; align-items: center; background: none; color: var(--tinta); }
+  .card h2 { font-size: 17px; font-weight: 650; line-height: 1.25; }
+  .card .valor { font-size: 18px; font-weight: 800; white-space: nowrap; }
 
   .cor { min-height: 100%; }
 
@@ -66,8 +81,10 @@
   @media (max-width: 520px) {
     main { padding-top: 32px; }
     .linha { grid-template-columns: minmax(0, 1fr) 112px; }
-    .card { padding: 14px 14px; }
-    .card h2 { font-size: 16px; }
+    .card { height: 190px; }
+    .card .info { flex-direction: column; align-items: flex-start; gap: 2px; padding: 24px 12px 10px; }
+    .card h2 { font-size: 15px; }
+    .card .valor { font-size: 16px; }
     .rotulo { grid-template-columns: minmax(0, 1fr) 112px; font-size: 13px; }
   }
 </style>
@@ -91,16 +108,17 @@
 {
   // ============================================================
   //  EDITE AQUI: seus presentes (alegria de 0 a 100, só define a ordem)
-  //  Estes itens são EXEMPLOS, troque pelos seus.
+  //  imagem: arquivo na pasta img/ | link: abre ao clicar no card
   // ============================================================
   const presentes = [
-    { nome: "Placa de vídeo nova",              descricao: "Pra rodar tudo no ultra.",      alegria: 100 },
-    { nome: "Teclado mecânico",                 descricao: "Pra programar com gosto.",      alegria: 88 },
-    { nome: "Fone com cancelamento de ruído",   descricao: "Foco total no código.",         alegria: 74 },
-    { nome: "Livro de programação",             descricao: "Sempre bom aprender algo.",     alegria: 58 },
-    { nome: "Caneca personalizada",             descricao: "Pro café de todo dia.",         alegria: 42 },
-    { nome: "Kit de meias",                     descricao: "Útil, mas né.",                 alegria: 24 },
-    { nome: "Panetone de frutas cristalizadas", descricao: "Por favor, não.",               alegria: 6 }
+    { nome: "Carrinho de controle remoto KF13 4WD", valor: "R$ 436,48", link: "https://meli.la/2ey15Sh", imagem: "img/carrinho-kf13.jpg", alegria: 100 },
+    // Exemplos abaixo, a trocar pelos próximos presentes
+    { nome: "Teclado mecânico",                 valor: "", link: "", imagem: "", alegria: 88 },
+    { nome: "Fone com cancelamento de ruído",   valor: "", link: "", imagem: "", alegria: 74 },
+    { nome: "Livro de programação",             valor: "", link: "", imagem: "", alegria: 58 },
+    { nome: "Caneca personalizada",             valor: "", link: "", imagem: "", alegria: 42 },
+    { nome: "Kit de meias",                     valor: "", link: "", imagem: "", alegria: 24 },
+    { nome: "Panetone de frutas cristalizadas", valor: "", link: "", imagem: "", alegria: 6 }
   ];
 
   // Cor: verde (alegria) > amarelo > laranja > vermelho > preto (tristeza)
@@ -124,6 +142,19 @@
 
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+  const card = p => {
+    const tag = p.link ? "a" : "div";
+    const href = /^https:\/\//.test(p.link || "") ? ` href="${esc(p.link)}" target="_blank" rel="noopener"` : "";
+    const foto = p.imagem ? `<img src="${esc(p.imagem)}" alt="${esc(p.nome)}" loading="lazy">` : "";
+    return `<${tag} class="card${p.imagem ? "" : " sem-foto"}"${href}>
+          ${foto}
+          <div class="info">
+            <h2>${esc(p.nome)}</h2>
+            ${p.valor ? `<span class="valor">${esc(p.valor)}</span>` : ""}
+          </div>
+        </${tag}>`;
+  };
+
   const ordem = [...presentes].sort((a, b) => b.alegria - a.alegria);
 
   // A faixa sempre começa verde no primeiro presente e termina preta no último
@@ -133,10 +164,7 @@
     const prox = 100 - ((i + 1) / n) * 100;
     return `
       <div class="linha">
-        <div class="card">
-          <h2>${esc(p.nome)}</h2>
-          ${p.descricao ? `<p>${esc(p.descricao)}</p>` : ""}
-        </div>
+        ${card(p)}
         <div class="cor" style="background: linear-gradient(180deg, ${cor(v)}, ${cor(prox)})" aria-hidden="true"></div>
       </div>`;
   }).join("");
