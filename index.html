@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lista de Desejos de Natal 🎄</title>
+<meta name="claude:search" content="Lista de desejos de Natal com tema natalino, neve caindo e pisca-pisca. Cada presente aparece num cartão com um termômetro de alegria ao lado, ordenado do mais alegre ao mais triste. Parecida com uma wishlist ou carta ao Papai Noel.">
+<style>
+  :root {
+    --verde: #0f3d2e;
+    --verde-claro: #1d6b4f;
+    --vermelho: #c0392b;
+    --dourado: #f4c95d;
+    --creme: #fff8ec;
+    --texto: #fdf6e9;
+    --texto-suave: #cfe3d8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    color: var(--texto);
+    background:
+      radial-gradient(circle at 20% 10%, rgba(244,201,93,.12), transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(192,57,43,.18), transparent 45%),
+      linear-gradient(160deg, #0b2a20 0%, var(--verde) 50%, #082019 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Neve */
+  .neve { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .floco {
+    position: absolute; top: -10px; color: #fff; opacity: .8;
+    animation: cair linear infinite;
+  }
+  @keyframes cair {
+    to { transform: translateY(110vh) translateX(40px) rotate(360deg); }
+  }
+
+  /* Pisca-pisca */
+  .luzes {
+    display: flex; justify-content: space-around; padding: 0 10px;
+    position: relative; z-index: 1;
+  }
+  .luzes::before {
+    content: ""; position: absolute; top: 6px; left: 0; right: 0;
+    border-top: 2px solid #2b2b2b; border-radius: 50%;
+  }
+  .luz {
+    width: 12px; height: 20px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    margin-top: 6px; animation: piscar 1.2s infinite alternate;
+  }
+  .luz:nth-child(4n+1) { background: #ff4d4d; box-shadow: 0 0 12px #ff4d4d; }
+  .luz:nth-child(4n+2) { background: #ffd84d; box-shadow: 0 0 12px #ffd84d; animation-delay: .3s; }
+  .luz:nth-child(4n+3) { background: #4dff88; box-shadow: 0 0 12px #4dff88; animation-delay: .6s; }
+  .luz:nth-child(4n+4) { background: #4dc3ff; box-shadow: 0 0 12px #4dc3ff; animation-delay: .9s; }
+  @keyframes piscar { from { opacity: 1; } to { opacity: .25; box-shadow: none; } }
+
+  main { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+
+  header { text-align: center; margin: 18px 0 32px; }
+  header .arvore { font-size: 54px; display: block; animation: balancar 3s ease-in-out infinite; }
+  @keyframes balancar { 50% { transform: rotate(-4deg) scale(1.05); } }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 6vw, 46px);
+    color: var(--dourado);
+    text-shadow: 0 2px 0 #7a5a12, 0 0 24px rgba(244,201,93,.35);
+    margin-top: 6px;
+  }
+  header p { color: var(--texto-suave); margin-top: 8px; font-size: 16px; }
+
+  /* Legenda da escala */
+  .escala {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 14px; padding: 12px 16px; margin-bottom: 26px; font-size: 14px;
+  }
+  .escala .barra {
+    flex: 1; height: 12px; border-radius: 6px;
+    background: linear-gradient(90deg, #e63946, #f4a261, #f4c95d, #8ecae6, #3a6ea5);
+  }
+
+  /* Lista */
+  ol { list-style: none; display: flex; flex-direction: column; gap: 18px; }
+  .item {
+    display: grid; grid-template-columns: 1fr 96px; gap: 14px; align-items: center;
+    background: linear-gradient(135deg, rgba(255,248,236,.97), rgba(255,240,220,.95));
+    color: #2b1d14;
+    border-radius: 18px; padding: 18px 18px 18px 22px;
+    box-shadow: 0 10px 24px rgba(0,0,0,.35);
+    position: relative; overflow: hidden;
+    border-left: 8px solid var(--cor, var(--vermelho));
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .item.visivel { opacity: 1; transform: none; }
+  .item::after { /* fita do presente */
+    content: ""; position: absolute; top: -20px; right: 110px; width: 14px; height: 140%;
+    background: rgba(192,57,43,.08); transform: rotate(18deg);
+  }
+  .posicao {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--verde); color: var(--dourado); font-weight: 700; font-size: 14px;
+    margin-right: 8px; flex-shrink: 0;
+  }
+  .titulo { display: flex; align-items: center; font-size: 19px; font-weight: 700; }
+  .titulo .emoji { font-size: 26px; margin-right: 8px; }
+  .descricao { margin-top: 8px; color: #5a4636; font-size: 15px; line-height: 1.45; }
+  .humor {
+    display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; color: #fff; background: var(--cor);
+  }
+
+  /* Termômetro */
+  .termometro { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .termometro svg { width: 52px; height: 150px; overflow: visible; }
+  .termometro .valor { font-weight: 800; font-size: 18px; color: var(--cor); }
+  .mercurio { transition: height 1.4s cubic-bezier(.2,.8,.2,1), y 1.4s cubic-bezier(.2,.8,.2,1); }
+
+  footer { text-align: center; margin-top: 40px; color: var(--texto-suave); font-size: 14px; }
+  footer strong { color: var(--dourado); }
+
+  @media (max-width: 520px) {
+    .item { grid-template-columns: 1fr 70px; padding: 16px 12px 16px 16px; }
+    .termometro svg { width: 40px; height: 120px; }
+    .titulo { font-size: 17px; }
+    .item::after { right: 80px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .floco, .luz, header .arvore { animation: none; }
+    .item { transition: none; opacity: 1; transform: none; }
+    .mercurio { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="neve" aria-hidden="true"></div>
+<div class="luzes" aria-hidden="true"></div>
+
+<main>
+  <header>
+    <span class="arvore" aria-hidden="true">🎄</span>
+    <h1>Minha Lista de Desejos de Natal</h1>
+    <p>Do presente que me deixa mais feliz até o que me deixa mais triste, Papai Noel 🎅</p>
+  </header>
+
+  <div class="escala" aria-hidden="true">
+    <span>🤩 Alegria máxima</span>
+    <div class="barra"></div>
+    <span>Tristeza 😢</span>
+  </div>
+
+  <ol id="lista"></ol>
+
+  <footer>
+    Feito com 🎁 e muito café por <strong>Misael</strong> · Feliz Natal!
+  </footer>
+</main>
+
+<script>
+  // ============================================================
+  //  EDITE AQUI: seus presentes (alegria de 0 a 100)
+  //  A página ordena sozinha, do mais alegre ao mais triste.
+  //  Estes itens são EXEMPLOS, troque pelos seus.
+  // ============================================================
+  const presentes = [
+    { nome: "Placa de vídeo nova",        emoji: "🖥️", alegria: 100, descricao: "Pra rodar tudo no ultra sem dó." },
+    { nome: "Teclado mecânico",           emoji: "⌨️", alegria: 88,  descricao: "Aquele clack-clack gostoso pra programar." },
+    { nome: "Fone com cancelamento de ruído", emoji: "🎧", alegria: 74, descricao: "Foco total no código." },
+    { nome: "Livro de programação",       emoji: "📚", alegria: 58,  descricao: "Sempre bom aprender algo novo." },
+    { nome: "Caneca personalizada",       emoji: "☕", alegria: 42,  descricao: "Pro café de todo dia." },
+    { nome: "Kit de meias",               emoji: "🧦", alegria: 24,  descricao: "Útil... mas né." },
+    { nome: "Panetone de frutas cristalizadas", emoji: "🍞", alegria: 6, descricao: "Por favor, não." }
+  ];
+
+  // Nível de humor por faixa de alegria
+  function humor(v) {
+    if (v >= 90) return "Alegria máxima 🤩";
+    if (v >= 70) return "Muito feliz 😄";
+    if (v >= 50) return "Feliz 🙂";
+    if (v >= 30) return "Tanto faz 😐";
+    if (v >= 15) return "Meio triste 😕";
+    return "Tristeza total 😢";
+  }
+
+  // Cor do mercúrio: vermelho quente (alegria) até azul frio (tristeza)
+  function cor(v) {
+    const paradas = [
+      [0,   [58, 110, 165]],
+      [30,  [142, 202, 230]],
+      [55,  [233, 180, 60]],
+      [80,  [244, 132, 70]],
+      [100, [230, 57, 70]]
+    ];
+    for (let i = 1; i < paradas.length; i++) {
+      const [p1, c1] = paradas[i - 1], [p2, c2] = paradas[i];
+      if (v <= p2) {
+        const t = (v - p1) / (p2 - p1);
+        const c = c1.map((x, k) => Math.round(x + (c2[k] - x) * t));
+        return `rgb(${c.join(",")})`;
+      }
+    }
+    return "rgb(230,57,70)";
+  }
+
+  function termometroSVG(v, id) {
+    // Tubo de y=8 até y=110 (altura 102), bulbo no fundo
+    const topo = 8, base = 110, altura = base - topo;
+    const marcas = [0, 25, 50, 75, 100].map(m => {
+      const y = base - (m / 100) * altura;
+      return `<line x1="34" x2="40" y1="${y}" y2="${y}" stroke="#7a6a5a" stroke-width="1.5"/>`;
+    }).join("");
+    return `
+      <svg viewBox="0 0 52 150" role="img" aria-label="Termômetro de alegria: ${v} de 100">
+        <defs>
+          <clipPath id="tubo-${id}"><rect x="16" y="${topo}" width="16" height="${altura + 10}" rx="8"/></clipPath>
+        </defs>
+        <rect x="14" y="${topo - 2}" width="20" height="${altura + 14}" rx="10" fill="#fff" stroke="#b9a58f" stroke-width="2"/>
+        <g clip-path="url(#tubo-${id})">
+          <rect class="mercurio" data-alvo="${v}" x="16" y="${base + 10}" width="16" height="0" fill="${cor(v)}"/>
+        </g>
+        <circle cx="24" cy="128" r="15" fill="#fff" stroke="#b9a58f" stroke-width="2"/>
+        <circle cx="24" cy="128" r="11" fill="${cor(v)}"/>
+        <rect x="18" y="${base}" width="12" height="12" fill="${cor(v)}"/>
+        ${marcas}
+        <circle cx="20" cy="124" r="3" fill="rgba(255,255,255,.6)"/>
+      </svg>`;
+  }
+
+  function montar() {
+    const lista = document.getElementById("lista");
+    const ordenados = [...presentes].sort((a, b) => b.alegria - a.alegria);
+    ordenados.forEach((p, i) => {
+      const v = Math.max(0, Math.min(100, p.alegria));
+      const li = document.createElement("li");
+      li.className = "item";
+      li.style.setProperty("--cor", cor(v));
+      li.innerHTML = `
+        <div>
+          <div class="titulo"><span class="posicao">${i + 1}</span><span class="emoji">${p.emoji}</span><span></span></div>
+          <p class="descricao"></p>
+          <span class="humor">${humor(v)}</span>
+        </div>
+        <div class="termometro">
+          ${termometroSVG(v, i)}
+          <span class="valor">${v}%</span>
+        </div>`;
+      // textContent para não interpretar HTML dos textos
+      li.querySelector(".titulo span:last-child").textContent = p.nome;
+      li.querySelector(".descricao").textContent = p.descricao || "";
+      lista.appendChild(li);
+    });
+
+    const encher = (item) => {
+      item.classList.add("visivel");
+      item.querySelectorAll(".mercurio").forEach(r => {
+        const v = Number(r.dataset.alvo);
+        const topo = 8, base = 110, altura = base - topo;
+        const h = (v / 100) * altura + 10;
+        r.setAttribute("y", base + 10 - h);
+        r.setAttribute("height", h);
+      });
+    };
+
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(entradas => {
+        entradas.forEach(e => { if (e.isIntersecting) { encher(e.target); obs.unobserve(e.target); } });
+      }, { threshold: 0.3 });
+      document.querySelectorAll(".item").forEach(el => obs.observe(el));
+    } else {
+      document.querySelectorAll(".item").forEach(encher);
+    }
+  }
+
+  function decorar() {
+    const neve = document.querySelector(".neve");
+    for (let i = 0; i < 40; i++) {
+      const f = document.createElement("span");
+      f.className = "floco";
+      f.textContent = Math.random() > .5 ? "❄" : "•";
+      f.style.left = Math.random() * 100 + "vw";
+      f.style.fontSize = (8 + Math.random() * 14) + "px";
+      f.style.animationDuration = (6 + Math.random() * 10) + "s";
+      f.style.animationDelay = (-Math.random() * 15) + "s";
+      neve.appendChild(f);
+    }
+    const luzes = document.querySelector(".luzes");
+    const qtd = Math.min(30, Math.floor(window.innerWidth / 36));
+    for (let i = 0; i < qtd; i++) {
+      const l = document.createElement("span");
+      l.className = "luz";
+      luzes.appendChild(l);
+    }
+  }
+
+  decorar();
+  montar();
+</script>
+</body>
+</html>
