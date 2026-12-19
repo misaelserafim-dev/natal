@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lista de Desejos de Natal</title>
 <meta name="claude:search" content="Lista de desejos de Natal em layout limpo. Cada presente é um cartão com a foto, o nome e o valor por cima, e um bloco de cor ao lado, e os blocos formam uma faixa contínua que vai da felicidade suprema, em verde, passando por amarelo, laranja e vermelho, até a tristeza total, em preto. Parecida com uma wishlist ou carta ao Papai Noel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --fundo: #f6f1e7;
@@ -24,9 +27,13 @@
 
   header { margin-bottom: 28px; }
   header small { color: var(--destaque, var(--vermelho)); font-weight: 600; }
+  h1, header small, .rotulo, footer {
+    font-family: "Mountains of Christmas", Georgia, "Times New Roman", serif;
+  }
+  header small { font-size: 20px; font-weight: 700; }
   h1 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(30px, 6vw, 44px);
+    font-weight: 700;
+    font-size: clamp(38px, 8vw, 58px);
     line-height: 1.1;
     margin-top: 4px;
   }
@@ -65,28 +72,39 @@
   .card.sem-foto { background: #ece5d8; }
   .card.sem-foto .info { top: 0; align-items: center; background: none; color: var(--tinta); }
   .card h2 { font-size: 17px; font-weight: 650; line-height: 1.25; }
-  .card .valor { font-size: 18px; font-weight: 800; white-space: nowrap; }
+  .card .valor {
+    flex: none; display: inline-flex; align-items: flex-start; gap: 2px;
+    padding: 6px 12px 7px; border-radius: 10px;
+    background: #fff; color: var(--vermelho);
+    font-weight: 800; font-size: 24px; line-height: 1;
+    font-variant-numeric: tabular-nums; letter-spacing: -.5px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+    transform: rotate(-3deg);
+  }
+  .card .valor small { font-size: 12px; font-weight: 700; margin-top: 3px; letter-spacing: 0; }
+  .card .valor sup { font-size: 12px; font-weight: 700; margin-top: 2px; }
 
   .cor { min-height: 100%; }
 
   /* Rótulos só nas pontas da faixa de cor */
   .rotulo {
     display: grid; grid-template-columns: minmax(0, 1fr) 140px;
-    font-size: 14px; font-weight: 600; color: var(--suave);
+    font-size: 19px; font-weight: 700; color: var(--suave);
     padding: 6px 0;
   }
   .rotulo::before { content: ""; }
   .rotulo { text-align: center; }
 
-  footer { margin-top: 24px; color: var(--suave); font-size: 14px; text-align: center; }
+  footer { margin-top: 24px; color: var(--suave); font-size: 20px; font-weight: 700; text-align: center; }
 
   @media (max-width: 520px) {
     main { padding-top: 32px; }
     .linha { grid-template-columns: minmax(0, 1fr) 80px; }
     .card .info { flex-direction: column; align-items: flex-start; gap: 2px; padding: 24px 12px 10px; }
     .card h2 { font-size: 15px; }
-    .card .valor { font-size: 16px; }
-    .rotulo { grid-template-columns: minmax(0, 1fr) 80px; font-size: 13px; }
+    .card .valor { font-size: 18px; padding: 5px 9px 6px; }
+    .card .valor small, .card .valor sup { font-size: 10px; }
+    .rotulo { grid-template-columns: minmax(0, 1fr) 80px; font-size: 16px; }
   }
 </style>
 </head>
@@ -146,6 +164,13 @@
 
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+  // "R$ 1.165,39" vira R$ pequeno, número grande e centavos em cima
+  const preco = v => {
+    const m = String(v).match(/^\s*R\$\s*([\d.]+)(?:,(\d{2}))?\s*$/);
+    if (!m) return `<span class="valor">${esc(v)}</span>`;
+    return `<span class="valor" aria-label="${esc(v)}"><small>R$</small>${m[1]}<sup>,${m[2] || "00"}</sup></span>`;
+  };
+
   const card = p => {
     const tag = p.link ? "a" : "div";
     const href = /^https:\/\//.test(p.link || "") ? ` href="${esc(p.link)}" target="_blank" rel="noopener"` : "";
@@ -154,7 +179,7 @@
           ${foto}
           <div class="info">
             <h2>${esc(p.nome)}</h2>
-            ${p.valor ? `<span class="valor">${esc(p.valor)}</span>` : ""}
+            ${p.valor ? preco(p.valor) : ""}
           </div>
         </${tag}>`;
   };
