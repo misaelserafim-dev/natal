@@ -138,7 +138,7 @@
           <h2>${esc(p.nome)}</h2>
           ${p.descricao ? `<p>${esc(p.descricao)}</p>` : ""}
         </div>
-        <div class="cor" style="background: linear-gradient(180deg, ${cor(v)}, ${cor((v + prox) / 2)})">${nivel(v)}</div>
+        <div class="cor" style="background: linear-gradient(180deg, ${cor(v)}, ${cor(prox)})">${nivel(v)}</div>
       </div>`;
   }).join("");
 }
