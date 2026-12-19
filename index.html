@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lista de Desejos de Natal</title>
-<meta name="claude:search" content="Lista de desejos de Natal em layout limpo. Cada presente é um cartão com a foto, o nome e o valor por cima, e um bloco de cor ao lado, e os blocos formam uma faixa contínua que vai da alegria máxima, em verde, passando por amarelo, laranja e vermelho, até a tristeza total, em preto. Parecida com uma wishlist ou carta ao Papai Noel.">
+<meta name="claude:search" content="Lista de desejos de Natal em layout limpo. Cada presente é um cartão com a foto, o nome e o valor por cima, e um bloco de cor ao lado, e os blocos formam uma faixa contínua que vai da felicidade suprema, em verde, passando por amarelo, laranja e vermelho, até a tristeza total, em preto. Parecida com uma wishlist ou carta ao Papai Noel.">
 <style>
   :root {
     --fundo: #f6f1e7;
@@ -98,7 +98,7 @@
     <p>Do presente que mais me alegra até o que me deixa mais triste.</p>
   </header>
 
-  <div class="rotulo">Alegria máxima</div>
+  <div class="rotulo">Felicidade suprema</div>
   <div class="lista" id="lista"></div>
   <div class="rotulo">Tristeza total</div>
 
@@ -108,11 +108,12 @@
 <script>
 {
   // ============================================================
-  //  EDITE AQUI: seus presentes (alegria de 0 a 100, só define a ordem)
+  //  EDITE AQUI: seus presentes (alegria: número que só define a ordem, maior em cima)
   //  imagem: arquivo na pasta img/ | link: abre ao clicar no card
   //  cobrir: true para foto com fundo (preenche o card todo)
   // ============================================================
   const presentes = [
+    { nome: "Eacam Carro RC 1/16 4WD 80 km/h", valor: "R$ 1.165,39", link: "https://a.co/d/09E98kuF", imagem: "img/eacam-rc.jpg", alegria: 110 },
     { nome: "Carrinho de controle remoto KF13 4WD", valor: "R$ 436,48", link: "https://meli.la/2ey15Sh", imagem: "img/carrinho-kf13.jpg", alegria: 100 },
     { nome: "Kit teclado e mouse Bluetooth", valor: "R$ 35,98", link: "https://meli.la/2BzjP8V", imagem: "img/kit-teclado-mouse.jpg", cobrir: true, alegria: 90 },
     { nome: "Carrinho controle remoto Monster Truck", valor: "R$ 159,00", link: "https://meli.la/1SivjDt", imagem: "img/monster-truck.jpg", alegria: 80 },
