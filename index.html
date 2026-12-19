@@ -198,20 +198,37 @@
       </div>`;
   }).join("");
 
-  // Ao rolar para baixo, a página vai escurecendo até o preto
-  const claro = [246, 241, 231], escuro = [8, 8, 8];
+  // Ao rolar, o fundo acompanha a faixa: creme no topo, depois amarelo,
+  // laranja, vermelho e preto no fim
+  const fundos = [
+    [0,    [246, 241, 231]],
+    [0.25, [250, 222, 150]],
+    [0.5,  [242, 160, 80]],
+    [0.75, [176, 44, 44]],
+    [1,    [10, 10, 10]]
+  ];
   const mix = (a, b, t) => a.map((x, k) => Math.round(x + (b[k] - x) * t));
+  const naFaixa = t => {
+    for (let i = 1; i < fundos.length; i++) {
+      const [p1, c1] = fundos[i - 1], [p2, c2] = fundos[i];
+      if (t <= p2) return mix(c1, c2, (t - p1) / (p2 - p1));
+    }
+    return fundos[fundos.length - 1][1];
+  };
+  const luz = ([r, g, b]) => (0.299 * r + 0.587 * g + 0.114 * b) / 255;
   const raiz = document.documentElement.style;
   let agendado = false;
   const escurecer = () => {
     agendado = false;
     const max = document.documentElement.scrollHeight - innerHeight;
     const t = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-    const e = t * t * (3 - 2 * t); // suaviza o começo e o fim
-    raiz.setProperty("--fundo", `rgb(${mix(claro, escuro, e)})`);
-    raiz.setProperty("--tinta", `rgb(${mix([31, 26, 22], [240, 236, 228], e)})`);
-    raiz.setProperty("--suave", `rgb(${mix([107, 97, 88], [170, 164, 156], e)})`);
-    raiz.setProperty("--destaque", `rgb(${mix([163, 24, 42], [230, 90, 100], e)})`);
+    const bg = naFaixa(t);
+    // texto escuro em fundo claro, claro em fundo escuro
+    const k = Math.min(1, Math.max(0, (0.62 - luz(bg)) / 0.22));
+    raiz.setProperty("--fundo", `rgb(${bg})`);
+    raiz.setProperty("--tinta", `rgb(${mix([31, 26, 22], [245, 240, 232], k)})`);
+    raiz.setProperty("--suave", `rgb(${mix([90, 78, 68], [225, 215, 205], k)})`);
+    raiz.setProperty("--destaque", `rgb(${mix([163, 24, 42], [255, 225, 160], k)})`);
   };
   addEventListener("scroll", () => { if (!agendado) { agendado = true; requestAnimationFrame(escurecer); } }, { passive: true });
   addEventListener("resize", escurecer);
