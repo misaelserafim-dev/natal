@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lista de Desejos de Natal</title>
-<meta name="claude:search" content="Lista de desejos de Natal em layout limpo. Cada presente é um cartão com um bloco de cor ao lado, e os blocos formam uma faixa contínua que vai da alegria máxima, em vermelho natalino, até a tristeza total, em azul frio. Parecida com uma wishlist ou carta ao Papai Noel.">
+<meta name="claude:search" content="Lista de desejos de Natal em layout limpo. Cada presente é um cartão com um bloco de cor ao lado, e os blocos formam uma faixa contínua que vai da alegria máxima, em verde, passando por amarelo, laranja e vermelho, até a tristeza total, em preto. Parecida com uma wishlist ou carta ao Papai Noel.">
 <style>
   :root {
     --fundo: #f6f1e7;
@@ -50,12 +50,16 @@
   .card h2 { font-size: 18px; font-weight: 650; }
   .card p { color: var(--suave); font-size: 15px; margin-top: 2px; }
 
-  .cor {
-    display: flex; align-items: center; justify-content: center;
-    padding: 12px; text-align: center;
-    font-weight: 600; font-size: 15px;
-    color: #fff;
+  .cor { min-height: 100%; }
+
+  /* Rótulos só nas pontas da faixa de cor */
+  .rotulo {
+    display: grid; grid-template-columns: minmax(0, 1fr) 190px;
+    font-size: 14px; font-weight: 600; color: var(--suave);
+    padding: 6px 0;
   }
+  .rotulo::before { content: ""; }
+  .rotulo { text-align: center; }
 
   footer { margin-top: 24px; color: var(--suave); font-size: 14px; text-align: center; }
 
@@ -64,7 +68,7 @@
     .linha { grid-template-columns: minmax(0, 1fr) 112px; }
     .card { padding: 14px 14px; }
     .card h2 { font-size: 16px; }
-    .cor { font-size: 13px; padding: 8px; }
+    .rotulo { grid-template-columns: minmax(0, 1fr) 112px; font-size: 13px; }
   }
 </style>
 </head>
@@ -76,7 +80,9 @@
     <p>Do presente que mais me alegra até o que me deixa mais triste.</p>
   </header>
 
+  <div class="rotulo">Alegria máxima</div>
   <div class="lista" id="lista"></div>
+  <div class="rotulo">Tristeza total</div>
 
   <footer>Feliz Natal, Papai Noel.</footer>
 </main>
@@ -97,21 +103,13 @@
     { nome: "Panetone de frutas cristalizadas", descricao: "Por favor, não.",               alegria: 6 }
   ];
 
-  // Texto do bloco de cor
-  const nivel = v =>
-    v >= 90 ? "Alegria máxima" :
-    v >= 70 ? "Muita alegria" :
-    v >= 50 ? "Alegria" :
-    v >= 30 ? "Tanto faz" :
-    v >= 15 ? "Tristeza" : "Tristeza total";
-
-  // Cor: vermelho natalino (alegria) > dourado > verde > azul frio (tristeza)
+  // Cor: verde (alegria) > amarelo > laranja > vermelho > preto (tristeza)
   const paradas = [
-    [0,   [58, 79, 107]],
-    [30,  [74, 120, 128]],
-    [55,  [31, 107, 74]],
-    [80,  [200, 140, 40]],
-    [100, [163, 24, 42]]
+    [0,   [17, 17, 17]],
+    [25,  [196, 30, 36]],
+    [50,  [240, 128, 24]],
+    [75,  [250, 204, 21]],
+    [100, [34, 160, 80]]
   ];
   const cor = v => {
     for (let i = 1; i < paradas.length; i++) {
@@ -121,7 +119,7 @@
         return `rgb(${c1.map((x, k) => Math.round(x + (c2[k] - x) * t)).join(",")})`;
       }
     }
-    return "rgb(163,24,42)";
+    return "rgb(34,160,80)";
   };
 
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -138,7 +136,7 @@
           <h2>${esc(p.nome)}</h2>
           ${p.descricao ? `<p>${esc(p.descricao)}</p>` : ""}
         </div>
-        <div class="cor" style="background: linear-gradient(180deg, ${cor(v)}, ${cor(prox)})">${nivel(v)}</div>
+        <div class="cor" style="background: linear-gradient(180deg, ${cor(v)}, ${cor(prox)})" aria-hidden="true"></div>
       </div>`;
   }).join("");
 }
