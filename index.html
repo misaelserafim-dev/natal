@@ -17,12 +17,13 @@
   body {
     background: var(--fundo);
     color: var(--tinta);
+    transition: background-color .15s linear, color .15s linear;
     font: 16px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
+  main { max-width: 600px; margin: 0 auto; padding: 48px 16px 64px; }
 
   header { margin-bottom: 28px; }
-  header small { color: var(--vermelho); font-weight: 600; }
+  header small { color: var(--destaque, var(--vermelho)); font-weight: 600; }
   h1 {
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(30px, 6vw, 44px);
@@ -39,17 +40,17 @@
   }
   .linha {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 190px;
+    grid-template-columns: minmax(0, 1fr) 140px;
   }
   .card {
-    position: relative; display: block; height: 240px;
+    position: relative; display: block; aspect-ratio: 1 / 0.95;
     background: #fff; overflow: hidden;
     color: #fff; text-decoration: none;
     border-bottom: 1px solid var(--linha);
   }
   .linha:last-child .card { border-bottom: 0; }
   .card img {
-    width: 100%; height: 100%; object-fit: contain; padding: 12px 12px 56px;
+    width: 100%; height: 100%; object-fit: contain; padding: 16px 16px 64px;
     transition: transform .3s ease;
   }
   .card img.cobrir { object-fit: cover; padding: 0; }
@@ -70,7 +71,7 @@
 
   /* Rótulos só nas pontas da faixa de cor */
   .rotulo {
-    display: grid; grid-template-columns: minmax(0, 1fr) 190px;
+    display: grid; grid-template-columns: minmax(0, 1fr) 140px;
     font-size: 14px; font-weight: 600; color: var(--suave);
     padding: 6px 0;
   }
@@ -81,12 +82,11 @@
 
   @media (max-width: 520px) {
     main { padding-top: 32px; }
-    .linha { grid-template-columns: minmax(0, 1fr) 112px; }
-    .card { height: 190px; }
+    .linha { grid-template-columns: minmax(0, 1fr) 80px; }
     .card .info { flex-direction: column; align-items: flex-start; gap: 2px; padding: 24px 12px 10px; }
     .card h2 { font-size: 15px; }
     .card .valor { font-size: 16px; }
-    .rotulo { grid-template-columns: minmax(0, 1fr) 112px; font-size: 13px; }
+    .rotulo { grid-template-columns: minmax(0, 1fr) 80px; font-size: 13px; }
   }
 </style>
 </head>
@@ -172,6 +172,25 @@
         <div class="cor" style="background: linear-gradient(180deg, ${cor(v)}, ${cor(prox)})" aria-hidden="true"></div>
       </div>`;
   }).join("");
+
+  // Ao rolar para baixo, a página vai escurecendo até o preto
+  const claro = [246, 241, 231], escuro = [8, 8, 8];
+  const mix = (a, b, t) => a.map((x, k) => Math.round(x + (b[k] - x) * t));
+  const raiz = document.documentElement.style;
+  let agendado = false;
+  const escurecer = () => {
+    agendado = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const t = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    const e = t * t * (3 - 2 * t); // suaviza o começo e o fim
+    raiz.setProperty("--fundo", `rgb(${mix(claro, escuro, e)})`);
+    raiz.setProperty("--tinta", `rgb(${mix([31, 26, 22], [240, 236, 228], e)})`);
+    raiz.setProperty("--suave", `rgb(${mix([107, 97, 88], [170, 164, 156], e)})`);
+    raiz.setProperty("--destaque", `rgb(${mix([163, 24, 42], [230, 90, 100], e)})`);
+  };
+  addEventListener("scroll", () => { if (!agendado) { agendado = true; requestAnimationFrame(escurecer); } }, { passive: true });
+  addEventListener("resize", escurecer);
+  escurecer();
 }
 </script>
 </body>
