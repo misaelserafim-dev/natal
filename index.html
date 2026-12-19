@@ -90,7 +90,7 @@
 <script>
 {
   // ============================================================
-  //  EDITE AQUI: seus presentes (alegria de 0 a 100, só para ordenar)
+  //  EDITE AQUI: seus presentes (alegria de 0 a 100, só define a ordem)
   //  Estes itens são EXEMPLOS, troque pelos seus.
   // ============================================================
   const presentes = [
@@ -126,10 +126,11 @@
 
   const ordem = [...presentes].sort((a, b) => b.alegria - a.alegria);
 
-  // Cada bloco vai da sua cor até a cor do próximo, formando uma faixa contínua
+  // A faixa sempre começa verde no primeiro presente e termina preta no último
+  const n = ordem.length;
   document.getElementById("lista").innerHTML = ordem.map((p, i) => {
-    const v = Math.max(0, Math.min(100, p.alegria));
-    const prox = ordem[i + 1] ? Math.max(0, Math.min(100, ordem[i + 1].alegria)) : v;
+    const v = 100 - (i / n) * 100;
+    const prox = 100 - ((i + 1) / n) * 100;
     return `
       <div class="linha">
         <div class="card">
