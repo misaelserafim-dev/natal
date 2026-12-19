@@ -52,6 +52,7 @@
     width: 100%; height: 100%; object-fit: contain; padding: 12px 12px 56px;
     transition: transform .3s ease;
   }
+  .card img.cobrir { object-fit: cover; padding: 0; }
   a.card:hover img { transform: scale(1.04); }
   a.card:focus-visible { outline: 3px solid var(--vermelho); outline-offset: -3px; }
   .card .info {
@@ -109,11 +110,12 @@
   // ============================================================
   //  EDITE AQUI: seus presentes (alegria de 0 a 100, só define a ordem)
   //  imagem: arquivo na pasta img/ | link: abre ao clicar no card
+  //  cobrir: true para foto com fundo (preenche o card todo)
   // ============================================================
   const presentes = [
     { nome: "Carrinho de controle remoto KF13 4WD", valor: "R$ 436,48", link: "https://meli.la/2ey15Sh", imagem: "img/carrinho-kf13.jpg", alegria: 100 },
+    { nome: "Kit teclado e mouse Bluetooth", valor: "R$ 35,98", link: "https://meli.la/2BzjP8V", imagem: "img/kit-teclado-mouse.jpg", cobrir: true, alegria: 90 },
     // Exemplos abaixo, a trocar pelos próximos presentes
-    { nome: "Teclado mecânico",                 valor: "", link: "", imagem: "", alegria: 88 },
     { nome: "Fone com cancelamento de ruído",   valor: "", link: "", imagem: "", alegria: 74 },
     { nome: "Livro de programação",             valor: "", link: "", imagem: "", alegria: 58 },
     { nome: "Caneca personalizada",             valor: "", link: "", imagem: "", alegria: 42 },
@@ -145,7 +147,7 @@
   const card = p => {
     const tag = p.link ? "a" : "div";
     const href = /^https:\/\//.test(p.link || "") ? ` href="${esc(p.link)}" target="_blank" rel="noopener"` : "";
-    const foto = p.imagem ? `<img src="${esc(p.imagem)}" alt="${esc(p.nome)}" loading="lazy">` : "";
+    const foto = p.imagem ? `<img${p.cobrir ? ' class="cobrir"' : ""} src="${esc(p.imagem)}" alt="${esc(p.nome)}" loading="lazy">` : "";
     return `<${tag} class="card${p.imagem ? "" : " sem-foto"}"${href}>
           ${foto}
           <div class="info">
